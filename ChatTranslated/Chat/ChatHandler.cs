@@ -23,10 +23,10 @@ namespace ChatTranslated.Chat
             Service.chatGui.ChatMessage += OnChatMessage;
         }
 
-        private void OnChatMessage(XivChatType type, int _, ref SeString sender, ref SeString message, ref bool isHandled)
+        private void OnChatMessage(Dalamud.Game.Chat.IHandleableChatMessage chat)
         {
-            if (isHandled) return;
-            HandleChatMessage(type, sender, message);
+            if (chat.IsHandled) return;
+            HandleChatMessage(chat.LogKind, chat.Sender, chat.Message);
         }
 
         private async void HandleChatMessage(XivChatType type, SeString sender, SeString message)
